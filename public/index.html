@@ -56,14 +56,42 @@
         margin-top: 1.5rem;
         color: var(--text);
       }
+      .control-surface {
+        margin-top: 1.4rem;
+        border: 1px solid #3f5fb3;
+        border-radius: 14px;
+        min-height: 220px;
+        display: grid;
+        place-items: center;
+        font-size: 0.95rem;
+        color: var(--muted);
+        background: color-mix(in oklab, var(--panel), black 25%);
+        user-select: none;
+        touch-action: none;
+      }
+      pre {
+        margin: 1.2rem 0 0;
+        padding: 0.9rem;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid #293b70;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: var(--text);
+      }
     </style>
   </head>
   <body>
     <main class="card">
-      <span class="badge">Coming soon</span>
+      <span class="badge">Input layer prototype</span>
       <h1>Rockett</h1>
-      <p>A JavaScript-based game project is launching here soon.</p>
-      <p class="status">Placeholder page is live and ready for development.</p>
+      <p>Unified Pointer Events controls are wired for both mouse and touch.</p>
+      <p class="status">Drag or touch inside the control surface to emit gameplay-ready steering signals.</p>
+      <section id="control-surface" class="control-surface" aria-label="Pointer control surface">
+        Drag or touch here
+      </section>
+      <pre id="input-output" aria-live="polite"></pre>
     </main>
+    <script type="module" src="/app.js"></script>
   </body>
 </html>

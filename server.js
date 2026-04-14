@@ -5,6 +5,7 @@ const app = express();
 const PORT = process.env.PORT || 8080;
 
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/src', express.static(path.join(__dirname, 'src')));
 
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok', project: 'Rockett' });

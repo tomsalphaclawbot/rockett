@@ -89,18 +89,18 @@ Acceptance:
 
 ## EPIC C - Input (Mouse + Touch)
 
-### [ ] RKT-020 Unified Input Layer
+### [x] RKT-020 Unified Input Layer
 **Owner:** Input Agent  
 **Depends on:** RKT-001
 
 Subtasks:
-- [ ] Implement Pointer Events input manager.
-- [ ] Normalize mouse/touch into shared control signals.
-- [ ] Add sensitivity, deadzone, and smoothing settings.
-- [ ] Ensure controls are frame-rate independent.
+- [x] Implement Pointer Events input manager.
+- [x] Normalize mouse/touch into shared control signals.
+- [x] Add sensitivity, deadzone, and smoothing settings.
+- [x] Ensure controls are frame-rate independent.
 
 Acceptance:
-- [ ] Same gameplay logic works from mouse and touch without branching hacks.
+- [x] Same gameplay logic works from mouse and touch without branching hacks.
 
 ### [ ] RKT-021 Touch Controls UX
 **Owner:** Input Agent  

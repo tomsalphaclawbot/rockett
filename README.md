@@ -46,7 +46,32 @@ curl -fsS http://localhost:3666/
 curl -fsS http://localhost:3666/health
 ```
 
-## Run test stub
+## Input layer (RKT-020)
+
+New reusable modules:
+- `src/game/input/UnifiedPointerInput.mjs`
+- `src/game/systems/InputSystem.mjs`
+
+Quick usage in gameplay loop:
+
+```js
+import { InputSystem } from '/src/game/systems/InputSystem.mjs';
+
+const input = new InputSystem(canvasElement, {
+  maxInputRadius: 180,
+  sensitivity: { x: 1, y: 1 },
+  deadzone: 0.08,
+  smoothing: 14,
+});
+
+input.start();
+
+// Per frame
+const controls = input.update(deltaSeconds);
+// controls.steerX, controls.steerY, controls.steerStrength, controls.inputActive
+```
+
+## Run tests
 
 ```bash
 npm test
