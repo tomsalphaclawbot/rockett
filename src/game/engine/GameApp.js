@@ -5,6 +5,7 @@ import { GameStateMachine, GAME_STATES } from './GameStateMachine.js';
 import { MainScene } from '../scenes/MainScene.js';
 import { ResizeSystem } from '../systems/ResizeSystem.js';
 import { Hud } from '../ui/Hud.js';
+import { InputSystem } from '../systems/InputSystem.mjs';
 
 export class GameApp {
   constructor({ root, uiRoot }) {
@@ -13,6 +14,7 @@ export class GameApp {
 
     this.stateMachine = new GameStateMachine(GAME_STATES.BOOT);
     this.stateTimer = 0;
+    this.boostActive = false;
 
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'game-canvas';
@@ -30,6 +32,12 @@ export class GameApp {
 
     this.scene = new MainScene({ renderer: this.renderer });
     this.hud = new Hud(this.uiRoot);
+    this.inputSystem = new InputSystem(this.canvas, {
+      maxInputRadius: 180,
+      sensitivity: { x: 1, y: 1 },
+      deadzone: 0.08,
+      smoothing: 14,
+    });
 
     this.loop = new GameLoop({
       update: (dt) => this.update(dt),
@@ -48,12 +56,23 @@ export class GameApp {
     });
 
     this.handleKeyDown = this.handleKeyDown.bind(this);
+    this.handleKeyUp = this.handleKeyUp.bind(this);
     this.handlePointerDown = this.handlePointerDown.bind(this);
+    this.toggleDebugPanel = this.toggleDebugPanel.bind(this);
   }
 
   start() {
     window.addEventListener('keydown', this.handleKeyDown);
+    window.addEventListener('keyup', this.handleKeyUp);
     this.canvas.addEventListener('pointerdown', this.handlePointerDown);
+
+    this.inputSystem.start();
+
+    this.hud.bindDebugControls({
+      onToggle: this.toggleDebugPanel,
+      onDensityChange: (value) => this.scene.setDensity(value),
+      onSpeedScaleChange: (value) => this.scene.setSpeedScale(value),
+    });
 
     this.stateMachine.transition(GAME_STATES.MENU);
     this.loop.start();
@@ -65,8 +84,12 @@ export class GameApp {
     this.cleanupStateListener();
 
     window.removeEventListener('keydown', this.handleKeyDown);
+    window.removeEventListener('keyup', this.handleKeyUp);
     this.canvas.removeEventListener('pointerdown', this.handlePointerDown);
 
+    this.inputSystem.stop();
+    this.hud.unbindDebugControls();
+    this.scene.destroy();
     this.renderer.dispose();
   }
 
@@ -91,6 +114,22 @@ export class GameApp {
       } else if (state === GAME_STATES.PAUSED) {
         this.stateMachine.transition(GAME_STATES.PLAYING);
       }
+      return;
+    }
+
+    if (event.code === 'Space') {
+      this.boostActive = true;
+      return;
+    }
+
+    if (event.code === 'KeyG') {
+      this.toggleDebugPanel();
+    }
+  }
+
+  handleKeyUp(event) {
+    if (event.code === 'Space') {
+      this.boostActive = false;
     }
   }
 
@@ -98,6 +137,10 @@ export class GameApp {
     if (this.stateMachine.current === GAME_STATES.MENU) {
       this.stateMachine.transition(GAME_STATES.PLAYING);
     }
+  }
+
+  toggleDebugPanel(forceState) {
+    this.hud.toggleDebugPanel(forceState);
   }
 
   resize({ width, height, devicePixelRatio }) {
@@ -110,6 +153,9 @@ export class GameApp {
   update(dt) {
     this.stateTimer += dt;
 
+    const controls = this.inputSystem.update(dt);
+    controls.boost = this.boostActive;
+
     if (this.stateMachine.current === GAME_STATES.PLAYING && this.stateTimer > 18) {
       this.stateMachine.transition(GAME_STATES.GAMEOVER);
     }
@@ -118,7 +164,14 @@ export class GameApp {
       this.stateMachine.transition(GAME_STATES.MENU);
     }
 
-    this.scene.update(dt);
+    this.scene.update(dt, controls);
+
+    const stats = this.scene.getStats();
+    this.hud.setMetrics({
+      speed: stats.speed,
+      visibleStars: stats.visibleStars,
+      pointerType: controls.pointerType,
+    });
   }
 
   render(alpha) {

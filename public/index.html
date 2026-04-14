@@ -8,7 +8,7 @@
       :root {
         color-scheme: dark;
         --bg: #050914;
-        --panel: rgba(10, 16, 28, 0.8);
+        --panel: rgba(10, 16, 28, 0.82);
         --text: #e2e8f0;
         --muted: #94a3b8;
         --accent: #7dd3fc;
@@ -47,7 +47,7 @@
         border: 1px solid rgba(125, 211, 252, 0.35);
         border-radius: 12px;
         padding: 12px 14px;
-        min-width: 220px;
+        min-width: 260px;
         backdrop-filter: blur(6px);
       }
 
@@ -66,30 +66,55 @@
       #game-ui .hint {
         margin: 0;
         color: var(--muted);
-        font-size: 0.95rem;
+        font-size: 0.9rem;
       }
-      .control-surface {
-        margin-top: 1.4rem;
-        border: 1px solid #3f5fb3;
-        border-radius: 14px;
-        min-height: 220px;
-        display: grid;
-        place-items: center;
-        font-size: 0.95rem;
+
+      .metric-row {
+        margin-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.88rem;
+      }
+
+      .metric-row .metric-label {
         color: var(--muted);
-        background: color-mix(in oklab, var(--panel), black 25%);
-        user-select: none;
-        touch-action: none;
       }
-      pre {
-        margin: 1.2rem 0 0;
-        padding: 0.9rem;
-        border-radius: 12px;
-        background: rgba(0, 0, 0, 0.2);
-        border: 1px solid #293b70;
-        font-size: 0.8rem;
-        line-height: 1.5;
+
+      .toolbar {
+        margin-top: 10px;
+      }
+
+      .toolbar button {
+        border: 1px solid rgba(125, 211, 252, 0.35);
+        border-radius: 8px;
         color: var(--text);
+        background: rgba(10, 16, 28, 0.95);
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+
+      #debug-panel {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(125, 211, 252, 0.2);
+      }
+
+      #debug-panel[hidden] {
+        display: none;
+      }
+
+      #debug-panel label {
+        display: grid;
+        gap: 4px;
+        margin-bottom: 8px;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      #debug-panel input[type='range'] {
+        width: 100%;
       }
     </style>
   </head>
@@ -98,7 +123,36 @@
       <p class="label">Rockett shell</p>
       <p class="state" data-ui="state">state: boot</p>
       <p class="hint" data-ui="hint">Starting...</p>
+
+      <div class="metric-row">
+        <span class="metric-label">Speed</span>
+        <strong data-ui="speed">0 u/s</strong>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Stars</span>
+        <strong data-ui="star-count">0</strong>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Input</span>
+        <strong data-ui="pointer-type">none</strong>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" data-ui="debug-toggle">Debug (G)</button>
+      </div>
+
+      <section id="debug-panel" data-ui="debug-panel" hidden>
+        <label>
+          Density
+          <input data-ui="density" type="range" min="0.3" max="1.5" step="0.05" value="1" />
+        </label>
+        <label>
+          Speed multiplier
+          <input data-ui="speed-scale" type="range" min="0.4" max="2.2" step="0.05" value="1" />
+        </label>
+      </section>
     </aside>
+
     <main id="game-root"></main>
     <script type="module" src="/src/main.js"></script>
   </body>

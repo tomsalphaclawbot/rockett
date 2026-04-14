@@ -1,6 +1,6 @@
 # rockett
 
-Rockett now includes a minimal Three.js game shell scaffold with a deterministic loop and state machine.
+Rockett now includes a minimal Three.js game shell scaffold with deterministic simulation, unified mouse/touch input, and an infinite layered starfield.
 
 ## What this includes
 
@@ -9,55 +9,30 @@ Rockett now includes a minimal Three.js game shell scaffold with a deterministic
   - GET `/health`
 - Three.js shell under `src/game/`:
   - `engine/` (app bootstrap, fixed-step loop, state machine)
-  - `scenes/` (placeholder 3D scene)
-  - `systems/` (resize handling)
-  - `ui/` (state/hint HUD bindings)
+  - `scenes/` (rocket placeholder + infinite starfield)
+  - `systems/` (resize + input)
+  - `ui/` (state, metrics, debug controls)
 - Fixed timestep update loop (`1/60`) + render interpolation (`alpha`)
 - Game states: `boot`, `menu`, `playing`, `paused`, `gameover`
+- Unified Pointer Events input layer (mouse/touch/pen)
+- Infinite 3-layer instanced starfield with density/speed tuning
 - Dockerfile
 - docker-compose.yml (restart unless-stopped)
-- Local test stub (test/health.test.js)
-- Host-level Cloudflare tunnel config example (ops/cloudflared.host.example.yml)
+- Local tests under `test/`
+- Host-level Cloudflare tunnel config example (`ops/cloudflared.host.example.yml`)
 
-## Design notes (RKT-001)
+## Controls
 
-- No bundler yet, by design. We serve ESM modules directly so this shell stays simple and easy to evolve.
-- State and loop are isolated in `engine/` so upcoming gameplay/input work can plug in without rewiring bootstrapping.
-- The scene uses placeholder geometry and stars only to validate the renderer + lifecycle path end-to-end.
-
-## Local development
-
-```bash
-npm install
-npm run dev
-```
-
-Open:
-- http://localhost:8080/
-- http://localhost:8080/health
-
-Controls:
 - `Enter` or tap: start from menu
 - `Esc`: pause/resume
 - `R`: restart from game over
-
-## Run with Docker Compose
-
-```bash
-docker compose up -d --build
-docker compose ps
-```
-
-## Quick checks
-
-```bash
-curl -fsS http://localhost:3666/
-curl -fsS http://localhost:3666/health
-```
+- Drag pointer/touch to steer
+- Hold `Space` to boost
+- `G`: toggle debug panel
 
 ## Input layer (RKT-020)
 
-New reusable modules:
+Reusable modules:
 - `src/game/input/UnifiedPointerInput.mjs`
 - `src/game/systems/InputSystem.mjs`
 
@@ -74,10 +49,38 @@ const input = new InputSystem(canvasElement, {
 });
 
 input.start();
-
-// Per frame
 const controls = input.update(deltaSeconds);
-// controls.steerX, controls.steerY, controls.steerStrength, controls.inputActive
+```
+
+## Starfield debug/tuning
+
+- Use debug panel (button or `G`) to tune:
+  - density
+  - speed multiplier
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+Open:
+- http://localhost:8080/
+- http://localhost:8080/health
+
+## Run with Docker Compose
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+## Quick checks
+
+```bash
+curl -fsS http://localhost:3666/
+curl -fsS http://localhost:3666/health
 ```
 
 ## Run tests
@@ -89,8 +92,11 @@ npm test
 ## Cloudflare tunnel (host-level) placeholders
 
 Update these placeholders before production use:
-- ops/cloudflared.host.example.yml -> tunnel: <tunnel-uuid>
-- credentials-file path: /Users/openclaw/.cloudflared/<tunnel-uuid>.json
+- ops/cloudflared.host.example.yml -> tunnel: `<tunnel-uuid>`
+- credentials-file path: `/Users/openclaw/.cloudflared/<tunnel-uuid>.json`
 
 Run tunnel from the host (not compose):
+
+```bash
 cloudflared tunnel --config ~/.cloudflared/config-rockett.yml run <tunnel-uuid>
+```
