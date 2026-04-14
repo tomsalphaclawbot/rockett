@@ -17,19 +17,19 @@ Build a cross-platform browser game (desktop + mobile, mouse + touch) where a ro
 
 ## EPIC A - Foundation & Architecture
 
-### [ ] RKT-001 Scaffold Three.js Game Shell
+### [x] RKT-001 Scaffold Three.js Game Shell
 **Owner:** Platform Agent  
 **Depends on:** none
 
 Subtasks:
-- [ ] Create `/src/game/` structure (engine, scenes, systems, ui).
-- [ ] Add Three.js renderer bootstrapping with resize handling.
-- [ ] Add game state machine (`boot`, `menu`, `playing`, `paused`, `gameover`).
-- [ ] Add deterministic update loop (fixed timestep + render interpolation).
-- [ ] Wire game canvas into existing Express/static app.
+- [x] Create `/src/game/` structure (engine, scenes, systems, ui).
+- [x] Add Three.js renderer bootstrapping with resize handling.
+- [x] Add game state machine (`boot`, `menu`, `playing`, `paused`, `gameover`).
+- [x] Add deterministic update loop (fixed timestep + render interpolation).
+- [x] Wire game canvas into existing Express/static app.
 
 Acceptance:
-- [ ] `npm run dev` shows a running 3D scene with stable update/render loop.
+- [x] `npm run dev` shows a running 3D scene with stable update/render loop.
 
 ### [ ] RKT-002 Config & Feature Flags
 **Owner:** Platform Agent  
