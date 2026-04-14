@@ -1,0 +1,7 @@
+# Host-level Cloudflare tunnel config example (outside docker compose)
+tunnel: <tunnel-uuid>
+credentials-file: /Users/openclaw/.cloudflared/<tunnel-uuid>.json
+ingress:
+  - hostname: rockett.tomsalphaclawbot.work
+    service: http://127.0.0.1:3666
+  - service: http_status:404

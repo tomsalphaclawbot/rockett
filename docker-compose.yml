@@ -1,0 +1,7 @@
+services:
+  rockett:
+    build: .
+    container_name: rockett
+    ports:
+      - "3666:8080"
+    restart: unless-stopped

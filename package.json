@@ -1,0 +1,14 @@
+{
+  "name": "rockett",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bootstrapped Node + Express app for rockett",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/health.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
