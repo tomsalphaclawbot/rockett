@@ -7,63 +7,76 @@
     <style>
       :root {
         color-scheme: dark;
-        --bg: #070b1a;
-        --panel: #121a33;
+        --bg: #050914;
+        --panel: rgba(10, 16, 28, 0.8);
+        --text: #e2e8f0;
+        --muted: #94a3b8;
         --accent: #7dd3fc;
-        --text: #e5e7eb;
-        --muted: #9ca3af;
       }
-      * { box-sizing: border-box; }
+
+      * {
+        box-sizing: border-box;
+      }
+
       body {
         margin: 0;
-        min-height: 100vh;
+        overflow: hidden;
         font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        background: radial-gradient(circle at top, #15224a, var(--bg));
+        background: radial-gradient(circle at top, #112043, var(--bg));
         color: var(--text);
-        display: grid;
-        place-items: center;
-        padding: 1.5rem;
       }
-      .card {
-        width: min(680px, 100%);
-        background: color-mix(in oklab, var(--panel), black 15%);
-        border: 1px solid #31457f;
-        border-radius: 16px;
-        padding: 2rem;
-        box-shadow: 0 20px 80px rgba(0, 0, 0, 0.45);
+
+      #game-root {
+        width: 100vw;
+        height: 100vh;
       }
-      .badge {
-        display: inline-block;
+
+      .game-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+
+      #game-ui {
+        position: fixed;
+        left: 16px;
+        top: 16px;
+        z-index: 10;
+        background: var(--panel);
+        border: 1px solid rgba(125, 211, 252, 0.35);
+        border-radius: 12px;
+        padding: 12px 14px;
+        min-width: 220px;
+        backdrop-filter: blur(6px);
+      }
+
+      #game-ui .label {
+        margin: 0;
         font-size: 0.75rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--accent);
-        border: 1px solid #3f5fb3;
-        border-radius: 999px;
-        padding: 0.35rem 0.7rem;
-        margin-bottom: 1rem;
       }
-      h1 {
+
+      #game-ui .state {
+        margin: 6px 0;
+      }
+
+      #game-ui .hint {
         margin: 0;
-        font-size: clamp(2rem, 8vw, 3rem);
-      }
-      p {
-        margin: 0.9rem 0 0;
         color: var(--muted);
-        line-height: 1.6;
-      }
-      .status {
-        margin-top: 1.5rem;
-        color: var(--text);
+        font-size: 0.95rem;
       }
     </style>
   </head>
   <body>
-    <main class="card">
-      <span class="badge">Coming soon</span>
-      <h1>Rockett</h1>
-      <p>A JavaScript-based game project is launching here soon.</p>
-      <p class="status">Placeholder page is live and ready for development.</p>
-    </main>
+    <aside id="game-ui" aria-live="polite">
+      <p class="label">Rockett shell</p>
+      <p class="state" data-ui="state">state: boot</p>
+      <p class="hint" data-ui="hint">Starting...</p>
+    </aside>
+    <main id="game-root"></main>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

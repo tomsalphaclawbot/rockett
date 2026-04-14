@@ -5,10 +5,12 @@
   "description": "Bootstrapped Node + Express app for rockett",
   "main": "server.js",
   "scripts": {
+    "dev": "node server.js",
     "start": "node server.js",
     "test": "node --test test/health.test.js"
   },
   "dependencies": {
-    "express": "^4.19.2"
+    "express": "^4.19.2",
+    "three": "^0.177.0"
   }
 }
