@@ -32,6 +32,13 @@ Open:
 - http://localhost:8080/
 - http://localhost:8080/health
 
+## Starfield demo controls
+
+- Move pointer to steer and modulate travel speed.
+- Hold `Space` for boost.
+- Press `G` to open starfield tuning controls (density + speed multiplier).
+- In browser console, use `window.RockettStarfieldDebug.stats()` for live metrics.
+
 ## Run with Docker Compose
 
 ```bash

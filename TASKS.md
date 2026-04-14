@@ -60,17 +60,17 @@ Subtasks:
 Acceptance:
 - [ ] Rocket feels responsive and motion is smooth at 60/30fps.
 
-### [ ] RKT-011 Infinite Starfield System
+### [x] RKT-011 Infinite Starfield System
 **Owner:** Graphics Agent  
 **Depends on:** RKT-001
 
 Subtasks:
-- [ ] Build instanced/GPU-efficient starfield layers (near/mid/far).
-- [ ] Add parallax + streak effect at speed.
-- [ ] Add spawn/recycle logic so space appears infinite.
+- [x] Build instanced/GPU-efficient starfield layers (near/mid/far).
+- [x] Add parallax + streak effect at speed.
+- [x] Add spawn/recycle logic so space appears infinite.
 
 Acceptance:
-- [ ] No visible seams/pops in forward travel.
+- [x] No visible seams/pops in forward travel.
 
 ### [ ] RKT-012 Obstacles + Collision + Scoring
 **Owner:** Gameplay Agent  
